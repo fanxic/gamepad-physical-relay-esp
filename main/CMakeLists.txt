@@ -1,0 +1,12 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "usb_descriptors.c"
+        "ble_gamepad.c"
+        "esp_hid_gap.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        esp_hid
+        tinyusb
+)

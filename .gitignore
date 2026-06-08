@@ -1,0 +1,27 @@
+# ESP-IDF build outputs
+build/
+managed_components/
+dependencies.lock
+sdkconfig
+sdkconfig.old
+
+# Generated binaries and maps
+*.bin
+*.elf
+*.map
+*.uf2
+*.obj
+*.o
+*.a
+
+# Local editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and local notes
+*.log
+*.bak
+SESSION_NOTES.md

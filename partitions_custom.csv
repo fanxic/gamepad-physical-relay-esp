@@ -1,0 +1,8 @@
+# ESP32-S3 custom partition table (16MB flash)
+# 给 factory 分 2MB, 余量留给 nvs / phy
+# name,   type, subtype,   offset,   size
+# 注: offset 必须 64K 对齐
+
+nvs,      data, nvs,       0x9000,   0x6000
+phy_init, data, phy,       0xf000,   0x1000
+factory,  app,  factory,   0x10000,  0x200000

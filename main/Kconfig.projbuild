@@ -1,0 +1,17 @@
+menu "TinyUSB HID Hack"
+    config TINYUSB_HID_ENABLED
+        bool "Enable TinyUSB HID (workaround for v4.4.8 missing Kconfig)"
+        default y
+        help
+            ESP-IDF v4.4.8 的 tinyusb Kconfig 缺失 HID 子菜单,
+            但 tusb_config.h 和 hid_device.c 还在引用 CONFIG_TINYUSB_HID_ENABLED.
+            此选项在 menuconfig 中显式定义并写入 sdkconfig, 强制打开 HID 类.
+
+    config TINYUSB_HID_BUFSIZE
+        int "TinyUSB HID buffer size"
+        default 64
+        range 16 1024
+        depends on TINYUSB_HID_ENABLED
+        help
+            HID 报告 EP 缓冲大小. 9 字节报告 + 报告 ID 余量, 64 够用.
+endmenu
